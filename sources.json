@@ -1,5 +1,3 @@
 {
-	"sources": [
-		{ "id": "agentious-publish-test", "spec": "github:nightious/agentious-publish-test" }
-	]
+	"sources": []
 }
