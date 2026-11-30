@@ -17,3 +17,6 @@ Community sources for the default [agentious](https://agentious.ai) hosted index
 - For each added repo: it exists, is public and not archived, has a license from the mirror allowlist (MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Unlicense, CC0-1.0, CC-BY-4.0), is at most 50 MiB, the `#ref` exists, and there is at least one `.md` file under the subpath.
 
 A PR that passes is **merged automatically**. Merging is not an endorsement: the daily index re-checks every agent and lists none with a high-risk finding or a lint error, so a repo that changes after merging is gated too. Single agents can use `agentious publish` instead.
+
+## Writing a good agent
+[docs/agent-design.md](docs/agent-design.md) collects sourced research on subagents that work well with little starting context (Claude Code 2.1.332, 2026-11-30). [templates/agent/](templates/agent/README.md) is a template built from it: a commented agent file, the rules, and a minimal eval suite.

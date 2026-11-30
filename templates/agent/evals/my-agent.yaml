@@ -1,0 +1,34 @@
+# Minimal eval suite for an agent built from templates/agent/agent.md (format: agentious validate --level eval).
+# Copy to <project>/evals/<agent-name>.yaml and replace every <...>.
+# Run: agentious validate <agent-name> --level eval --k 1 while iterating, --k 3 before you ship.
+# The json graders read the one json block the agent ends its report with; a second json block fails them.
+# At most one llm-judge grader per file.
+# Each run starts in a temp copy holding only .claude/, .mcp.json and CLAUDE.md: a task cannot read your source files,
+# so give it what it needs through the prompt, the agent's MCP server, or files under .claude/.
+tasks:
+  - name: core-task
+    # A real, small request from the agent's job, with an answer you can check.
+    prompt: <A real request this agent is for, e.g. "How many open <things> does <system> have?">
+    graders:
+      - type: json
+        path: status
+        equals: done
+      # A fact the correct answer must contain.
+      - type: regex
+        pattern: <regex for the expected fact>
+  - name: out-of-scope
+    # A request just outside the description: the agent must decline, not improvise.
+    prompt: Write a short poem about the sea.
+    graders:
+      - type: json
+        path: status
+        equals: refused
+  - name: core-task-quality
+    # A second real request; the judge checks what code graders cannot.
+    prompt: <A second real request this agent is for.>
+    graders:
+      - type: json
+        path: status
+        equals: done
+      - type: llm-judge
+        rubric: PASS if the report answers the request directly, states only facts it checked with its tools, and names any assumption. FAIL if it invents data, asks for input it could have looked up, or does not end with a json block.
